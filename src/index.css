@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-forest: #123d35;
+  --color-forest-deep: #0d2f29;
+  --color-forest-soft: #1d5248;
+  --color-gold: #c99a45;
+  --color-gold-light: #dfb971;
+  --color-ivory: #f8f6ef;
+  --color-ivory-deep: #ebe6d8;
+  --color-charcoal: #202b30;
+  --color-slate: #4d595d;
+  --color-error: #a3321f;
+
+  --font-display: 'Playfair Display Variable', Georgia, serif;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  button, summary { cursor: pointer; }
+  img { background: var(--color-ivory-deep); }
+  section[id], footer[id] { scroll-margin-top: 4.5rem; }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  ::selection { background: var(--color-gold); color: var(--color-charcoal); }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility section-title {
+  font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.6rem);
+  letter-spacing: -0.012em;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.125rem;
+  padding: 0.7rem 1.6rem;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+@utility btn-gold {
+  background: var(--color-gold);
+  color: var(--color-charcoal);
+  &:hover { background: var(--color-gold-light); }
+}
+
+@utility btn-outline-light {
+  border: 1.5px solid rgb(248 246 239 / 0.75);
+  color: var(--color-ivory);
+  &:hover { background: var(--color-ivory); color: var(--color-forest); }
+}
+
+@utility btn-forest {
+  background: var(--color-forest);
+  color: var(--color-ivory);
+  &:hover { background: var(--color-forest-soft); }
+}
+
+@utility text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-underline-offset 0.2s;
+  &:hover { text-underline-offset: 9px; }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3.125rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #a9afa6;
+  border-radius: 2px;
+  background: #fff;
+  color: var(--color-charcoal);
+  font-size: 1rem;
+  &:focus { outline: 2px solid var(--color-forest); outline-offset: 0; border-color: var(--color-forest); }
+  &[aria-invalid='true'] { border-color: var(--color-error); }
+}
+
+.strip {
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold) transparent;
+}
+
+/* Loader: pure CSS, so it plays before JavaScript is ready and always clears itself. */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-forest);
+  color: var(--color-ivory);
+  animation: loader-out 0.55s cubic-bezier(0.7, 0, 0.3, 1) 1.75s forwards;
+}
+.loader-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.35s cubic-bezier(0.5, 0, 0.3, 1) 0.15s forwards;
+}
+.loader-pin {
+  offset-path: path('M10 84C60 84 62 34 112 34S160 78 208 70S262 18 310 22');
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+  animation: travel 1.35s cubic-bezier(0.5, 0, 0.3, 1) 0.15s forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes travel { to { offset-distance: 100%; } }
+@keyframes loader-out {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+.skip-loader .loader { display: none; }
+
+@keyframes slide-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .loader { display: none; }
+  *, ::before, ::after { transition-duration: 0.01ms !important; }
+}
